@@ -1,100 +1,145 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Anno's Homepage</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Anno Gauley | IML300 Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Yellowtail&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
   </head>
 
   <body>
-    <div>
-      <h1>Anno Gauley</h1>
-      <p>
-        This is my website for <i>IML300 class</i>. 
-      </p>
-    </div>
+    <header class="hero" id="top">
+      <h1 class="sr">Anno Gauley</h1>
+      <img src="assets/hero.jpg" width="1800" height="2105" alt="Collage of engraved mountains, handwritten letters and a wooden signpost, with a cut-out photo of Anno outlined in green. The title reads Anno Gauley." />
+    </header>
 
-    <div>
-      <h1>Presentation</h1>
-      <a href="https://canva.link/ns3yoxbtxj7675z">Pecha Kucha: Lorem Ipsum</a>
-    </div>
+    <nav class="signs" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#presentation">Presentation</a>
+      <a href="#projects">Projects</a>
+      <a href="#exercises">Exercises</a>
+      <a href="#vibe">Vibe code</a>
+      <a href="#thoughts">Thoughts</a>
+    </nav>
 
-    <div>
-      <h1>Projects</h1>
-        <h2>Project 1: Interactive Audio & Visual with p5.js</h2>
-        <a href="https://editor.p5js.org/annogauley/sketches/6syUBcXs6">3D Model Bedroom</a>
+    <main>
+      <section id="about" class="wrap">
+        <div class="sheet note">
+          <p>This is my website for <i>IML300 class</i>. Follow the signs to find my presentation, three projects, and the exercises and experiments I made along the way.</p>
+        </div>
+      </section>
 
-        <h2>Project 2: HyperNarrative</h2>
-        <a href="https://docs.google.com/document/d/18tBUMGxspr9bptOqUfZqywjwZB9Zz2FTmwjTkBuIynE/edit?tab=t.0">Concepts</a><br />
-        <a href="https://annogauley.github.io/iml300/Midterm_Project_2/">BWCA</a>
+      <section id="presentation">
+        <div class="band"><h2 class="title">Presentation</h2></div>
+        <div class="wrap">
+          <div class="sheet">
+            <h3>Pecha Kucha</h3>
+            <p>A slide talk in the Pecha Kucha format.</p>
+            <a class="btn" href="https://canva.link/ns3yoxbtxj7675z">Open on Canva</a>
+          </div>
+        </div>
+      </section>
 
-        <h2>Project 3: Networked Justice</h2>
-        <a href="https://docs.google.com/document/d/1aWJKUprWXETAlcwSypLMJaOpwn9Cak3W8bqq6eaNAEI/edit?tab=t.0">Concepts</a>
-        <a href="">XXX</a>
-    </div>
+      <section id="projects">
+        <div class="band alt"><h2 class="title">Projects</h2></div>
+        <div class="wrap cols">
+          <article class="sheet">
+            <h3>Project 1: Interactive Audio &amp; Visual with p5.js</h3>
+            <p>A 3D model of a bedroom, built in p5.js.</p>
+            <a class="btn" href="https://editor.p5js.org/annogauley/sketches/6syUBcXs6">3D Model Bedroom</a>
+          </article>
 
-    <div>
-      <h1>Exercises</h1>
-      <ul>
-        <div class="grid-item">
-            <a href="https://editor.p5js.org/annogauley/sketches/zPiDsS_Tt">Exercise 1: Draw</a><br />
-            <iframe src="https://editor.p5js.org/annogauley/sketches/zPiDsS_Tt"></iframe>
-        </div>
-        <div class="grid-item">
-            <a href="https://editor.p5js.org/annogauley/sketches/nLUPoXWhF">Exercise 2: Non-Interactive Pattern</a><br />
-            <iframe src="https://editor.p5js.org/annogauley/sketches/nLUPoXWhF"></iframe>
-        </div>
-        <div class="grid-item">
-            <a href="https://editor.p5js.org/annogauley/sketches/bOAeAfjDV">Exercise 2: Interactive Pattern</a><br />
-            <iframe src="https://editor.p5js.org/annogauley/sketches/bOAeAfjDV"></iframe>
-        </div>
-        <div class="grid-item">
-            <a href="https://editor.p5js.org/annogauley/sketches/Q5d-uEkpO">Exercise 4: Music Video</a><br />
-            <iframe src="https://editor.p5js.org/annogauley/sketches/Q5d-uEkpO"></iframe>
-        </div>
-        <div class="grid-item">
-            <a href="https://editor.p5js.org/annogauley/sketches/1IHSskyoT">Exercise 5: Creative Tool</a><br />
-            <iframe src="https://editor.p5js.org/annogauley/sketches/1IHSskyoT"></iframe>
-        </div>
-      </ul>
-    </div>
-    
-    <div>
-      <h1>Exercises</h1>
-      <ul>
-        <div class="grid-item">
-            <a href="https://psychedelic-soundscape-generator.lovable.app/">Currents of Sound - A Tame Impala Mood Experience</a><br />
-            <iframe src="https://psychedelic-soundscape-generator.lovable.app/"></iframe>
-        </div>
-        <div class="grid-item">
-            <a href="https://objects-software-4.v0.build/#collection">VIBE CODE 2</a><br />
-            <iframe src="https://objects-software-4.v0.build/#collection"></iframe>
-        </div>
-        <div class="grid-item">
-            <a href="https://the-internet-right-now-dashboard.v0.build/">VIBE CODE 3</a><br />
-            <iframe src="https://the-internet-right-now-dashboard.v0.build/"></iframe>
-        </div>
-        <div class="grid-item">
-            <a href="https://get-a-climber-website-design.v0.build/">VIBE CODE 4</a><br />
-            <iframe src="https://get-a-climber-website-design.v0.build/"></iframe>
-        </div>
-        <div class="grid-item">
-            <a href="https://id-preview--63b2fcfc-b357-4c8c-91e1-859deaffeb55.lovable.app/?__lovable_receipt=mat_51bbrtcy269649qh9fgekrg7bh">VIBE CODE 5</a><br />
-            <iframe src="https://id-preview--63b2fcfc-b357-4c8c-91e1-859deaffeb55.lovable.app/?__lovable_receipt=mat_51bbrtcy269649qh9fgekrg7bh"></iframe>
-        </div>
-        <div class="grid-item">
-            <a href="https://alt-text-as-poetry-workshop-jt5iojkv.v0.build/">VIBE CODE 6</a><br />
-            <iframe src="https://alt-text-as-poetry-workshop-jt5iojkv.v0.build/"></iframe>
-        </div>
-        <div class="grid-item">
-            <a href="https://id-preview--31565677-1aa1-4f37-b641-1316b9e6b948.lovable.app/?__lovable_receipt=mat_140t3xw2nd9xk894xe8rathfjm">VIBE CODE 7</a><br />
-            <iframe src="https://id-preview--31565677-1aa1-4f37-b641-1316b9e6b948.lovable.app/?__lovable_receipt=mat_140t3xw2nd9xk894xe8rathfjm"></iframe>
-        </div>
-      </ul>
-    </div>
+          <article class="sheet">
+            <h3>Project 2: HyperNarrative</h3>
+            <p>The concept document and the finished piece.</p>
+            <a class="btn" href="https://docs.google.com/document/d/18tBUMGxspr9bptOqUfZqywjwZB9Zz2FTmwjTkBuIynE/edit?tab=t.0">Concepts</a>
+            <a class="btn" href="https://annogauley.github.io/iml300/Midterm_Project_2/">BWCA</a>
+          </article>
 
-    <h1>Thoughts</h1>
+          <article class="sheet">
+            <h3>Project 3: Networked Justice</h3>
+            <p>The concept document is ready. The project itself is still on its way.</p>
+            <a class="btn" href="https://docs.google.com/document/d/1aWJKUprWXETAlcwSypLMJaOpwn9Cak3W8bqq6eaNAEI/edit?tab=t.0">Concepts</a>
+            <span class="btn off" aria-disabled="true">Project coming soon</span>
+          </article>
+        </div>
+      </section>
 
-    <footer>Fall, 2026.</footer>
+      <section id="exercises">
+        <div class="band"><h2 class="title">Exercises</h2></div>
+        <div class="wrap grid">
+          <article class="sheet">
+            <h3><a href="https://editor.p5js.org/annogauley/sketches/zPiDsS_Tt">Exercise 1: Draw</a></h3>
+            <div class="frame" data-src="https://editor.p5js.org/annogauley/full/zPiDsS_Tt" data-title="Exercise 1: Draw"></div>
+          </article>
+          <article class="sheet">
+            <h3><a href="https://editor.p5js.org/annogauley/sketches/nLUPoXWhF">Exercise 2: Non-Interactive Pattern</a></h3>
+            <div class="frame" data-src="https://editor.p5js.org/annogauley/full/nLUPoXWhF" data-title="Exercise 2: Non-Interactive Pattern"></div>
+          </article>
+          <article class="sheet">
+            <h3><a href="https://editor.p5js.org/annogauley/sketches/bOAeAfjDV">Exercise 2: Interactive Pattern</a></h3>
+            <div class="frame" data-src="https://editor.p5js.org/annogauley/full/bOAeAfjDV" data-title="Exercise 2: Interactive Pattern"></div>
+          </article>
+          <article class="sheet">
+            <h3><a href="https://editor.p5js.org/annogauley/sketches/Q5d-uEkpO">Exercise 4: Music Video</a></h3>
+            <div class="frame" data-src="https://editor.p5js.org/annogauley/full/Q5d-uEkpO" data-title="Exercise 4: Music Video"></div>
+          </article>
+          <article class="sheet">
+            <h3><a href="https://editor.p5js.org/annogauley/sketches/1IHSskyoT">Exercise 5: Creative Tool</a></h3>
+            <div class="frame" data-src="https://editor.p5js.org/annogauley/full/1IHSskyoT" data-title="Exercise 5: Creative Tool"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="vibe">
+        <div class="band alt"><h2 class="title">Vibe code</h2></div>
+        <div class="wrap grid">
+          <article class="sheet">
+            <h3><a href="https://psychedelic-soundscape-generator.lovable.app/">Currents of Sound: A Tame Impala Mood Experience</a></h3>
+            <div class="frame" data-src="https://psychedelic-soundscape-generator.lovable.app/" data-title="Currents of Sound"></div>
+          </article>
+          <article class="sheet">
+            <h3><a href="https://objects-software-4.v0.build/#collection">Vibe code 2</a></h3>
+            <div class="frame" data-src="https://objects-software-4.v0.build/#collection" data-title="Vibe code 2"></div>
+          </article>
+          <article class="sheet">
+            <h3><a href="https://the-internet-right-now-dashboard.v0.build/">Vibe code 3</a></h3>
+            <div class="frame" data-src="https://the-internet-right-now-dashboard.v0.build/" data-title="Vibe code 3"></div>
+          </article>
+          <article class="sheet">
+            <h3><a href="https://get-a-climber-website-design.v0.build/">Vibe code 4</a></h3>
+            <div class="frame" data-src="https://get-a-climber-website-design.v0.build/" data-title="Vibe code 4"></div>
+          </article>
+          <article class="sheet">
+            <h3><a href="https://id-preview--63b2fcfc-b357-4c8c-91e1-859deaffeb55.lovable.app/?__lovable_receipt=mat_51bbrtcy269649qh9fgekrg7bh">Vibe code 5</a></h3>
+            <div class="frame" data-src="https://id-preview--63b2fcfc-b357-4c8c-91e1-859deaffeb55.lovable.app/?__lovable_receipt=mat_51bbrtcy269649qh9fgekrg7bh" data-title="Vibe code 5"></div>
+          </article>
+          <article class="sheet">
+            <h3><a href="https://alt-text-as-poetry-workshop-jt5iojkv.v0.build/">Vibe code 6</a></h3>
+            <div class="frame" data-src="https://alt-text-as-poetry-workshop-jt5iojkv.v0.build/" data-title="Vibe code 6"></div>
+          </article>
+          <article class="sheet">
+            <h3><a href="https://id-preview--31565677-1aa1-4f37-b641-1316b9e6b948.lovable.app/?__lovable_receipt=mat_140t3xw2nd9xk894xe8rathfjm">Vibe code 7</a></h3>
+            <div class="frame" data-src="https://id-preview--31565677-1aa1-4f37-b641-1316b9e6b948.lovable.app/?__lovable_receipt=mat_140t3xw2nd9xk894xe8rathfjm" data-title="Vibe code 7"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="thoughts">
+        <div class="band"><h2 class="title">Thoughts</h2></div>
+        <div class="wrap" id="thought-list"></div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="btn" href="#top">Back to the trailhead</a>
+      <p class="title small">Fall, 2026.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="script.js"></script>
   </body>
 </html>

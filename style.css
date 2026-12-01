@@ -1,64 +1,131 @@
+:root {
+  --cream: #f6efdf;
+  --paper: #fffaf0;
+  --green: #2b9a3a;
+  --deep: #1c6b28;
+  --ink: #22211d;
+  --wood: #a2693a;
+  --wood-dark: #6f4524;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
 body {
-  background-image: url("assets/sky.gif");
-  font-family: "Isometra", serif;
-  background-size: cover;
-  height: 100vh;
-  background-color: ;
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: 18px/2rem "Old Standard TT", Georgia, serif;
 }
+.sr { position: absolute; left: -9999px; }
+a { color: var(--deep); text-underline-offset: 4px; }
+a:hover { color: var(--green); }
+:focus-visible { outline: 4px solid var(--green); outline-offset: 3px; }
 
-#line1{
-  color:lightgreen;
-}
-#line2{
-  color:green;
-}
-#line3{
-  color:darkgreen;
-}
+/* Hero */
+.hero img { display: block; width: 100%; max-width: 1100px; height: auto; margin: 0 auto; }
 
-img {
-  /*height: 150px;*/
-  border-radius: 20px;
-  padding: 10px;
-  transition: 1s;
-  filter: grayscale(100%);
-  /*      border: 3px solid blue; */
+/* Wooden signpost nav */
+.signs {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; gap: .5rem; padding: .6rem 1rem;
+  overflow-x: auto;
+  background: rgba(246, 239, 223, .94);
+  border-bottom: 3px dashed var(--ink);
 }
-
-img:hover {
-  height: 400px;
-  filter: grayscale(0%);
-  /*   border: 1px solid red; */
+.signs a {
+  flex: none;
+  padding: .15rem 1.6rem .25rem 1rem;
+  font: 1.45rem/1.6 "Yellowtail", cursive;
+  color: #fff7e6; text-decoration: none; text-shadow: 1px 2px 0 var(--wood-dark);
+  background: repeating-linear-gradient(178deg, var(--wood) 0 7px, #b57a46 7px 9px, #94602f 9px 13px);
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%);
 }
-
-p:hover {
-  /*   transform: rotate(5deg); */
-  letter-spacing: 1em;
+.signs a:nth-child(even) {
+  padding: .15rem 1rem .25rem 1.6rem;
+  clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 50%);
 }
+.signs a:hover, .signs a.on { color: #fff; filter: brightness(1.2); }
 
-.specialCenter {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+/* Section banners: engraved mountain crops from the hero */
+.band {
+  display: flex; align-items: flex-end;
+  min-height: 190px; padding: 0 clamp(1rem, 6vw, 5rem) 1rem;
+  background: url(assets/band.jpg) center / cover;
+  clip-path: polygon(0 0, 100% 0, 100% 86%, 94% 93%, 88% 85%, 80% 94%, 71% 87%, 62% 95%, 53% 88%, 44% 94%, 35% 86%, 26% 93%, 17% 87%, 8% 94%, 0 88%);
 }
+.band.alt { background-image: url(assets/band-top.jpg); }
 
-p,
-a {
-  animation: coolAnimation 3s infinite;
+.title {
+  margin: 0; font: 400 clamp(3.4rem, 10vw, 5.5rem)/1 "Yellowtail", cursive;
+  color: var(--green);
+  -webkit-text-stroke: 14px #fff; paint-order: stroke fill;
+  text-shadow: 5px 6px 0 rgba(0, 0, 0, .35);
+  transform: rotate(-3deg); transform-origin: left bottom;
 }
+.title.small { font-size: 3rem; -webkit-text-stroke-width: 10px; }
 
-#p1 {
-  animation: coolAnimation 5s infinite;
+/* Layout */
+section { padding-bottom: 3.5rem; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.25rem 0; }
+.cols { display: grid; gap: 2.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.grid { display: grid; gap: 3rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+#about { padding: 2.5rem 0 3rem; }
+#about .wrap { padding-top: 0; }
+
+/* Scrap-paper sheets */
+.sheet {
+  position: relative;
+  padding: 1.75rem 1.5rem 1.5rem;
+  background: var(--paper) linear-gradient(transparent 31px, rgba(60, 90, 160, .14) 32px) 0 .5rem / 100% 2rem;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .08), 0 14px 22px rgba(0, 0, 0, .16);
+  transform: rotate(-.6deg);
 }
+.sheet:nth-child(even) { transform: rotate(.7deg); }
+.sheet::before {
+  content: ""; position: absolute; top: -14px; left: 50%;
+  width: 92px; height: 28px; margin-left: -46px;
+  background: rgba(43, 154, 58, .55); transform: rotate(-4deg);
+}
+.sheet h3 { margin: 0 0 .25rem; font-size: 1.2rem; line-height: 2rem; }
+.sheet h3 a { color: var(--ink); }
+.sheet p { margin: 0 0 1rem; }
+.note { max-width: 640px; margin: 0 auto; font-size: 1.25rem; font-style: normal; }
 
-@keyframes coolAnimation {
-  0% {
-    color: red;
-  }
-  50% {
-    color: green;
-  }
-  100% {
-    color: blue;
-  }
+/* Green outlined sticker buttons, like the cut-out photo */
+.btn {
+  display: inline-block; margin: .35rem .5rem .35rem 0; padding: .1rem 1.1rem;
+  font: 700 1rem/2rem "Old Standard TT", serif; color: #fff; text-decoration: none;
+  background: var(--green); border: 4px solid #fff; border-radius: 14px 22px 16px 24px;
+  box-shadow: 0 0 0 3px var(--green), 3px 6px 0 3px rgba(0, 0, 0, .28);
+  cursor: pointer; transition: transform .15s;
+}
+.btn:hover { color: #fff; transform: translate(-1px, -2px) rotate(-1deg); }
+.btn.off { background: #8a8a82; box-shadow: 0 0 0 3px #8a8a82, 3px 6px 0 3px rgba(0, 0, 0, .2); cursor: default; }
+.btn.off:hover { transform: none; }
+
+/* Embedded sketches */
+.frame {
+  position: relative; aspect-ratio: 4 / 3; margin-top: .75rem;
+  display: grid; place-items: center;
+  background: url(assets/band.jpg) center / cover;
+  border: 6px solid #fff; outline: 4px solid var(--green);
+}
+.frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+
+/* Thoughts and footer */
+.thought { margin-bottom: 2rem; }
+footer {
+  margin-top: 2rem; padding: 6rem 1rem 2.5rem; text-align: center;
+  background: url(assets/band.jpg) center bottom / cover;
+  clip-path: polygon(0 10%, 8% 4%, 17% 11%, 26% 3%, 35% 10%, 44% 4%, 53% 11%, 62% 3%, 71% 10%, 80% 4%, 88% 11%, 94% 5%, 100% 10%, 100% 100%, 0 100%);
+}
+footer .title { transform: rotate(-2deg); margin-top: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .title { -webkit-text-stroke-width: 10px; }
 }

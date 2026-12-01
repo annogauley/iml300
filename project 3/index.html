@@ -1,133 +1,181 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Third Place: Find your people. Find your place.</title>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Instrument+Sans:wght@400;600&family=DM+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IIIrd Space | find new spaces, find new people</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Braah+One&family=Caveat:wght@500;700&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- the <nav> is added here by main.js -->
+<!-- roughens the edges of the big wordmark -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
+  <!-- map tiles: grey -> stretch contrast -> green-to-cream duotone -->
+  <filter id="duo" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  0 0 0 1 0"/>
+    <feComponentTransfer><feFuncR type="linear" slope="2.86" intercept="-1.77"/><feFuncG type="linear" slope="2.86" intercept="-1.77"/><feFuncB type="linear" slope="2.86" intercept="-1.77"/></feComponentTransfer>
+    <feComponentTransfer><feFuncR type="table" tableValues="0.129 1"/><feFuncG type="table" tableValues="0.325 0.969"/><feFuncB type="table" tableValues="0.263 0.906"/></feComponentTransfer>
+  </filter>
+  <!-- tiny ink-bleed wobble for headings -->
+  <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></svg>
 
-  <!-- HERO -->
-  <header class="wrap hero">
-    <div>
-      <h1>Find your people. <span>Find your place.</span></h1>
-      <p>Discover local communities, explore new interests, and find something worth showing up for.</p>
-      <form id="search">
-        <input id="q" type="text" placeholder="What are you interested in?">
-        <input id="where" type="text" placeholder="Where are you looking?">
-        <button class="btn" type="submit">Find your third place</button>
+<header class="nav">
+  <a class="logo hand" href="#top">IIIrd Space</a>
+  <nav>
+    <a href="#share">Share a Space</a>
+    <a href="#map">Map</a>
+    <a href="why.html">Why It Matters</a>
+    <a href="#events">Community Board</a>
+    <a class="btn-light" href="#find">Find my Space <span aria-hidden="true">→</span></a>
+  </nav>
+</header>
+<div class="band"></div>
+
+<main id="top">
+  <section class="hero" id="hero" aria-label="Welcome">
+    <h1 class="hand">IIIrd Space</h1>
+    <p class="hint hand">discover the places your neighbors hang out, and meet the people who go there</p>
+  </section>
+
+  <section class="find" id="find">
+    <div class="find-left">
+      <form id="search-form" class="searchbar">
+        <input id="q" type="text" placeholder="City, neighborhood, or ZIP code" aria-label="Search spaces">
+        <button class="btn-dark" type="submit">Find my Space <span aria-hidden="true">→</span></button>
       </form>
-      <p class="mono">LESS SCROLLING. MORE SHOWING UP.</p>
-      <!-- Quick-pick pills: filled in by the script at the bottom -->
-      <div class="pills" id="pills"></div>
+
+      <form id="share" class="shareform">
+        <label for="f-name">Name</label>
+        <input id="f-name" required placeholder="The Corner Table">
+        <label for="f-loc">Location</label>
+        <input id="f-loc" placeholder="City, neighborhood, or ZIP code">
+        <label for="f-type">Type</label>
+        <input id="f-type" placeholder="Lively, Quiet, Outdoors, Indoors (first sets the color)">
+        <label for="f-other">Other</label>
+        <input id="f-other" placeholder="Drop-ins welcome, etc.">
+        <div class="right"><button class="btn-dark" type="submit">Share a Space <span aria-hidden="true">→</span></button></div>
+      </form>
     </div>
-    <div class="collage">
-      <div class="burst">&#10040;</div>
-      <div class="note yellow">
-        <h3>You don't need a reason to belong here.</h3>
-        <p>Pull up a chair. Stay a while. Your third place is out there.</p>
+
+    <div class="note hand">
+      <h2>what does a 3rd space look/feel like to you?</h2>
+      <div class="tabs" role="tablist">
+        <button class="tab on" type="button">All spaces</button>
+        <button class="tab" type="button">Lively</button>
+        <button class="tab" type="button">Quiet</button>
+        <button class="tab" type="button">Outdoors</button>
+        <button class="tab" type="button">Indoors</button>
       </div>
-      <div class="photo">photo: climbing</div>
-      <div class="photo">photo: pottery</div>
     </div>
-  </header>
-
-  <!-- EXPLORE BY INTEREST (tiles are filled in by the script at the bottom) -->
-  <section class="band board">
-    <h2>There's something out there for everyone.</h2>
-    <div class="cats" id="cats"></div>
   </section>
 
-  <!-- HAPPENING NEAR YOU -->
-  <section class="band sand">
-    <h2>Happening near you</h2>
-    <div class="row" id="event-row"></div>
-    <a class="btn" href="explore.html">View all events</a>
+  <section class="spaces">
+    <div id="cards"></div>
+    <p id="empty" class="empty" hidden>No spaces match that yet. Try another search or share one.</p>
   </section>
 
-  <!-- COMMUNITIES -->
-  <section class="band" id="communities">
-    <h2>Not just something to do. Somewhere to belong.</h2>
-    <div class="grid" id="community-grid"></div>
+  <section id="map">
+    <div class="events-head">
+      <h2>Map</h2>
+      <button class="btn-light" id="fav-toggle" type="button">My favorites (0)</button>
+    </div>
+    <div class="board-wrap"><div id="map-wrap"><div id="map-canvas"></div><button class="btn-light near" id="near-me" type="button">Near me</button><div class="map-tip" id="map-tip" hidden></div><div class="map-key" aria-label="Color key"><span><i style="background:var(--mint)"></i>Outdoors</span><span><i style="background:var(--blue)"></i>Quiet</span><span><i style="background:var(--coral)"></i>Lively</span><span><i style="background:var(--yellow)"></i>Indoors</span></div></div></div>
   </section>
 
-  <!-- POLL: a p5.js sketch, inspired by the sticker-dot boards -->
-  <section class="band bg-blue">
-    <h2>What brings you to a third place?</h2>
-    <p>Pick a reason. Click a column to leave your dot.</p>
-    <div id="poll"></div>
+  <section id="events">
+    <div class="events-head">
+      <h2>Community Events</h2>
+      <button class="btn-light" id="add-poster" type="button">Add a poster</button>
+    </div>
+    <div class="board-wrap"><div class="board" id="board"></div></div>
   </section>
+</main>
 
-  <!-- CLOSING CTA -->
-  <section class="band bg-yellow cta">
-    <h2>Your next favorite thing could be just around the corner.</h2>
-    <p>You don't need to know anyone. You just need to show up.</p>
-    <a class="btn" href="explore.html">Explore what's out there</a>
-  </section>
+<footer class="foot">
+  <div>
+    <p class="foot-logo hand">IIIrd Space</p>
+    <p class="tagline">find new spaces, find new people</p>
+  </div>
+  <div class="col">
+    <h3>Contact Us</h3>
+    <p>1234 Address Way, City, State</p>
+    <p>thirdspace@gmail.com</p>
+    <p>123-456-7890</p>
+  </div>
+  <div class="col right">
+    <h3>More</h3>
+    <p><a href="#">About Us</a></p>
+    <p><a href="#">Join Mailing List</a></p>
+    <p><a href="#">LinkedIn</a></p>
+  </div>
+</footer>
 
-  <footer><strong>Third Place</strong> / Less scrolling. More showing up.</footer>
+<!-- Draw a face (p5.js canvas goes in #draw-holder) -->
+<div class="modal" id="draw-modal" role="dialog" aria-modal="true" aria-label="Draw your face">
+  <div class="box">
+    <h2 class="hand">draw a face</h2>
+    <div id="draw-holder"></div>
+    <p class="vibe-label">My favorite kind of space</p>
+    <div class="vibes" id="vibes">
+      <button type="button" class="vibe" data-k="m" style="background:var(--mint)">Outdoors</button>
+      <button type="button" class="vibe" data-k="b" style="background:var(--blue)">Quiet</button>
+      <button type="button" class="vibe" data-k="c" style="background:var(--coral)">Lively</button>
+      <button type="button" class="vibe" data-k="y" style="background:var(--yellow)">Indoors</button>
+    </div>
+    <label for="d-name">Name</label>
+    <input id="d-name" maxlength="30" required>
+    <label for="d-hood">Neighborhood</label>
+    <input id="d-hood" maxlength="40">
+    <label for="d-spaces">Favorite spaces</label>
+    <input id="d-spaces" maxlength="120" placeholder="The Corner Table, Fern Park">
+    <label for="d-looking">Looking for</label>
+    <input id="d-looking" maxlength="80" placeholder="a study buddy, pickup games...">
+    <div class="actions">
+      <button class="btn-plain" id="draw-clear" type="button">Clear</button>
+      <button class="btn-plain" data-close type="button">Cancel</button>
+      <button class="btn-dark" id="draw-save" type="button">Add my face</button>
+    </div>
+  </div>
+</div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
-  <script src="data.js"></script>
-  <script src="main.js"></script>
-  <script>
-    // Fill the category tiles. Each links to explore.html?cat=Arts (etc.)
-    $.each(categories, function (i, c) {
-      $("#cats").append('<a class="cat note" href="explore.html?cat=' + c.key + '">' +
-        '<h3>' + c.title + '</h3><p>' + c.text + '</p></a>');
-    });
+<!-- Add a poster -->
+<div class="modal" id="poster-modal" role="dialog" aria-modal="true" aria-label="Add a poster">
+  <form class="box" id="poster-form">
+    <h2 class="hand">add a poster</h2>
+    <label for="p-img">Poster image</label>
+    <input id="p-img" type="file" accept="image/*" required>
+    <label for="p-title">Title</label>
+    <input id="p-title" required>
+    <label for="p-date">Date</label>
+    <input id="p-date" type="date">
+    <label for="p-loc">Location</label>
+    <input id="p-loc">
+    <label for="p-link">Link</label>
+    <input id="p-link" placeholder="https://">
+    <div class="actions">
+      <button class="btn-plain" data-close type="button">Cancel</button>
+      <button class="btn-dark" type="submit">Pin it</button>
+    </div>
+  </form>
+</div>
 
-    // Quick-pick pills, each a different colour
-    var pillColors = ['yellow', 'pink', 'blue', 'mint', 'orange', 'paper'];
-    $.each(categories, function (i, c) {
-      $("#pills").append('<a class="pill ' + pillColors[i] + '" href="explore.html?cat=' + c.key + '">' + c.title.split(' & ')[0] + '</a>');
-    });
-
-    // Fill the event row and the community grid
-    $.each(events, function (i, e) { $("#event-row").append(eventCard(e)); });
-    $.each(communities, function (i, c) { $("#community-grid").append(communityCard(c)); });
-
-    // Search form: send the words to the Explore page in the URL
-    $("#search").on("submit", function (ev) {
-      ev.preventDefault();                               // stop the normal page reload
-      window.location = "explore.html?q=" + encodeURIComponent($("#q").val());
-    });
-
-    // ---------- p5.js dot poll ----------
-    var labels = ["Meeting people", "A quiet moment", "Making things", "Feeling local"];
-    var colors = ["#D1432F", "#E9B52E", "#2F9A6B", "#4A68D6"];  // red, yellow, green, blue dots
-    var dots = [];                                        // each dot: {x, y, col}
-
-    function addDot(col, x) {                             // x = where to center the dot
-      var colW = width / 4;
-      dots.push({ col: col, x: x || col * colW + random(30, colW - 30), y: random(60, height - 20) });
-    }
-
-    function setup() {                                    // p5 runs this once
-      var c = createCanvas(document.getElementById("poll").clientWidth, 320);
-      c.parent("poll");
-      for (var i = 0; i < 40; i++) addDot(floor(random(4)));   // starter dots
-    }
-
-    function draw() {                                     // p5 runs this ~60 times a second
-      background("#FFFDF5");
-      textFont("DM Mono"); textSize(13); fill("#1F3D33"); noStroke();
-      for (var i = 0; i < 4; i++) {
-        text(labels[i], i * width / 4 + 10, 25);
-        if (i > 0) stroke("#1F3D33"), line(i * width / 4, 0, i * width / 4, height), noStroke();
-      }
-      for (var d of dots) { fill(colors[d.col]); ellipse(d.x, d.y, 22); }
-    }
-
-    function mousePressed() {                             // p5 runs this on every click
-      if (mouseX > 0 && mouseX < width && mouseY > 0 && mouseY < height) {
-        dots.push({ col: floor(mouseX / (width / 4)), x: mouseX, y: mouseY });
-      }
-    }
-  </script>
+<script src="jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="script.js"></script>
+<script>
+/* setup check: shows a red bar if a file failed to load */
+window.addEventListener('load',function(){setTimeout(function(){
+  var m=[];
+  if(!window.jQuery) m.push('jquery.min.js did not load (it must sit in the same folder as index.html)');
+  else if(!document.querySelector('.dot')) m.push('script.js did not run (it must be in the same folder and named exactly script.js; check the browser console for errors)');
+  if(!window.L) m.push('Leaflet did not load (needs internet; the map will not work)');
+  if(!window.p5) m.push('p5.js did not load (needs internet; drawing faces will not work)');
+  if(m.length){var d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#b00020;color:#fff;padding:12px 16px;font:700 16px Lato,sans-serif';d.textContent='Setup problem: '+m.join(' | ');document.body.appendChild(d);}
+},600);});
+</script>
 </body>
 </html>
