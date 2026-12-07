@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project 2: HyperNarrative | Anno Gauley</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<!-- SHOWCASE LINK: data-url is what shows in the frame. data-visit (optional) is where the Visit button goes if different.
+     data-extra / data-extra-label (optional) add a second button, e.g. a project doc. -->
+<body class="project-page" data-slug="project-2" data-url="https://annogauley.github.io/iml300/Midterm_Project_2/" data-extra="https://docs.google.com/document/d/18tBUMGxspr9bptOqUfZqywjwZB9Zz2FTmwjTkBuIynE/edit?usp=sharing" data-extra-label="Read the project doc">
+
+<div id="texture" aria-hidden="true"></div>
+
+<main class="project-main">
+  <header class="project-head">
+    <a class="back-patch" href="../index.html" title="Back to all projects" aria-label="Back to all projects">
+      <img src="../images/project-2.webp" alt="Project 2: HyperNarrative patch">
+    </a>
+    <h1>Project 2: HyperNarrative</h1>
+  </header>
+
+  <!-- DESCRIPTION: edit the text inside the <p> below. -->
+  <section class="description" aria-label="Project description">
+    <p>This website explores how wildfires and mining proposals threaten the Boundary Waters Canoe Area Wilderness. I started with a map and background images, then added scrolling article text, animated flames, fading audio, and a p5.js sketch of the wildlife that lives in the park. The meaning comes from the experience of loss. On each fire page, a news article scrolls down the screen into a flames image while nature sounds fade into crackling fire. When the text ends, the peaceful background dissolves into a burned landscape. Moving the cursor reveals a square of the old, untouched forest, so visitors see what is being lost. The final result is an interactive journey where viewers begin at a map of the wilderness, then click through five fires and the Twin Metals mine. After visiting every page, they reach an info page with links for contacting lawmakers, supporting affected communities, and following fire safety guidance, providing info on what actions can be taken to help the BWCA.</p>
+  </section>
+
+  <section class="showcase-wrap" aria-label="Project showcase">
+    <div class="showcase">
+      <iframe id="showcase-frame" title="Project 2: HyperNarrative showcase" loading="lazy" hidden
+              allow="camera; microphone; autoplay; fullscreen; clipboard-write"></iframe>
+      <div id="showcase-empty" class="showcase-empty">Showcase coming soon.</div>
+    </div>
+    <p class="showcase-actions">
+      <a id="visit" class="btn" href="#" target="_blank" rel="noopener" hidden>Visit project &#8599;</a>
+      <a id="extra" class="btn" href="#" target="_blank" rel="noopener" hidden>More &#8599;</a>
+      <a id="extra2" class="btn" href="#" target="_blank" rel="noopener" hidden>More &#8599;</a>
+      <span class="showcase-note" id="showcase-note" hidden>If the preview looks blank, the site doesn't allow previews. Use &ldquo;Visit project&rdquo;.</span>
+    </p>
+  </section>
+</main>
+
+<!-- scrapbook mountains + paper (same collage as the end of the home page) -->
+<div id="footer-wrap" aria-hidden="true">
+  <div class="footer-stage">
+    <div class="piece" aria-hidden="true" style="left:3582.67px;top:2765.2px;width:2328.45px;height:2628.22px;transform:rotate(51.697deg);"><img src="../images/floral-scrap.webp" alt="" style="left:0.000%;top:0.000%;width:100.000%;height:100.000%" draggable="false"></div>
+    <div class="piece" aria-hidden="true" style="left:694.205px;top:3057.5px;width:2328.45px;height:2628.22px;transform:rotate(40.5953deg);"><img src="../images/floral-scrap.webp" alt="" style="left:0.000%;top:0.000%;width:100.000%;height:100.000%" draggable="false"></div>
+    <div class="piece" aria-hidden="true" style="left:-548.141px;top:623.5px;width:3619px;height:2434px;"><img src="../images/mountain-left.webp" alt="" style="left:-21.038%;top:0.000%;width:121.047%;height:100.000%" draggable="false"></div>
+    <div class="piece" aria-hidden="true" style="left:0px;top:0px;width:2913px;height:3365px;transform:matrix(-1,0,0,1,4527.34,42.55);"><img src="../images/matterhorn.webp" alt="" style="left:0.000%;top:0.000%;width:100.014%;height:100.000%" draggable="false"></div>
+    <div class="piece" aria-hidden="true" style="left:0px;top:0px;width:2591.23px;height:4647.91px;transform:matrix(-0.308923,0.951087,0.951087,0.308923,323.305,1122.2);"><img src="../images/handwriting-scrap.webp" alt="" style="left:0.000%;top:0.000%;width:100.000%;height:100.000%" draggable="false"></div>
+    <div class="piece" aria-hidden="true" style="left:0px;top:0px;width:4590px;height:3415px;transform:matrix(-1,0,0,1,4428.31,1592.5);"><img src="../images/mountain-range.webp" alt="" style="left:0.000%;top:0.000%;width:100.000%;height:100.010%" draggable="false"></div>
+  </div>
+</div>
+
+<script src="../jquery.min.js"></script>
+<script src="../project.js"></script>
+</body>
+</html>
