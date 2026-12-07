@@ -1,145 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Anno Gauley | IML300 Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Yellowtail&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css" />
-  </head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anno Gauley | IML300 – Media Arts + Practice @ USC</title>
+<meta name="description" content="Anno Gauley's IML300 portfolio, Fall 2026.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-  <body>
-    <header class="hero" id="top">
-      <h1 class="sr">Anno Gauley</h1>
-      <img src="assets/hero.jpg" width="1800" height="2105" alt="Collage of engraved mountains, handwritten letters and a wooden signpost, with a cut-out photo of Anno outlined in green. The title reads Anno Gauley." />
-    </header>
+<!-- fixed paper texture that stays put while the page scrolls -->
+<div id="texture" aria-hidden="true"></div>
 
-    <nav class="signs" aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#presentation">Presentation</a>
-      <a href="#projects">Projects</a>
-      <a href="#exercises">Exercises</a>
-      <a href="#vibe">Vibe code</a>
-      <a href="#thoughts">Thoughts</a>
-    </nav>
+<main id="stage-wrap">
+  <h1 class="sr-only">Anno Gauley</h1>
+  <p class="sr-only">IML300 - Media Arts + Practice @ USC</p>
 
-    <main>
-      <section id="about" class="wrap">
-        <div class="sheet note">
-          <p>This is my website for <i>IML300 class</i>. Follow the signs to find my presentation, three projects, and the exercises and experiments I made along the way.</p>
-        </div>
-      </section>
+  <!-- intro, sits at the right of the hero -->
+  <p id="intro" class="intro">Hey, come take a look at my IML300 portfolio website! It is home to the projects I made throughout the Fall 2026 semester.</p>
 
-      <section id="presentation">
-        <div class="band"><h2 class="title">Presentation</h2></div>
-        <div class="wrap">
-          <div class="sheet">
-            <h3>Pecha Kucha</h3>
-            <p>A slide talk in the Pecha Kucha format.</p>
-            <a class="btn" href="https://canva.link/ns3yoxbtxj7675z">Open on Canva</a>
-          </div>
-        </div>
-      </section>
+  <!-- the whole mockup is built at its original 4500 x 12580 size, then scaled to fit the window -->
+  <div id="stage">
+    <img class="hero" src="images/title.svg" alt="" width="4500" height="1400" draggable="false">
+    <div class="piece" aria-hidden="true" style="left:3582.67px;top:12265.2px;width:2328.45px;height:2628.22px;transform:rotate(51.697deg);"><img src="images/floral-scrap.webp" alt="" style="left:0.000%;top:0.000%;width:100.000%;height:100.000%" draggable="false"></div>
+    <div class="piece" aria-hidden="true" style="left:694.205px;top:12557.5px;width:2328.45px;height:2628.22px;transform:rotate(40.5953deg);"><img src="images/floral-scrap.webp" alt="" style="left:0.000%;top:0.000%;width:100.000%;height:100.000%" draggable="false"></div>
+    <div class="piece" aria-hidden="true" style="left:-548.141px;top:10123.5px;width:3619px;height:2434px;"><img src="images/mountain-left.webp" alt="" style="left:-21.038%;top:0.000%;width:121.047%;height:100.000%" draggable="false"></div>
+    <div class="piece" aria-hidden="true" style="left:0px;top:0px;width:2913px;height:3365px;transform:matrix(-1,0,0,1,4527.34,9542.55);"><img src="images/matterhorn.webp" alt="" style="left:0.000%;top:0.000%;width:100.014%;height:100.000%" draggable="false"></div>
+    <div class="piece" aria-hidden="true" style="left:0px;top:0px;width:2591.23px;height:4647.91px;transform:matrix(-0.308923,0.951087,0.951087,0.308923,323.305,10622.2);"><img src="images/handwriting-scrap.webp" alt="" style="left:0.000%;top:0.000%;width:100.000%;height:100.000%" draggable="false"></div>
+    <div class="piece" aria-hidden="true" style="left:0px;top:0px;width:4590px;height:3415px;transform:matrix(-1,0,0,1,4428.31,11092.5);"><img src="images/mountain-range.webp" alt="" style="left:0.000%;top:0.000%;width:100.000%;height:100.010%" draggable="false"></div>
+    <a class="patch" href="projects/project-1.html" id="project-1" data-slug="project-1" data-x="236.895" data-y="1336.07" data-w="1181.31" data-h="1362.35" data-rot="0" style="left:236.895px;top:1336.07px;width:1181.31px;height:1362.35px;" aria-label="Project 1: Interactive Audio & Visual"><img src="images/project-1.webp" alt="Project 1: Interactive Audio & Visual" width="1168" height="1347" draggable="false"></a>
+    <a class="patch" href="projects/project-2.html" id="project-2" data-slug="project-2" data-x="2547.03" data-y="1277.52" data-w="1214.99" data-h="1183.45" data-rot="0" style="left:2547.03px;top:1277.52px;width:1214.99px;height:1183.45px;" aria-label="Project 2: HyperNarrative"><img src="images/project-2.webp" alt="Project 2: HyperNarrative" width="1271" height="1238" draggable="false"></a>
+    <a class="patch" href="projects/project-3.html" id="project-3" data-slug="project-3" data-x="1265.38" data-y="2108.32" data-w="1832.11" data-h="1149.26" data-rot="0" style="left:1265.38px;top:2108.32px;width:1832.11px;height:1149.26px;" aria-label="Project 3: Networked Justice"><img src="images/project-3.webp" alt="Project 3: Networked Justice" width="1583" height="993" draggable="false"></a>
+    <a class="patch" href="projects/pecha-kucha.html" id="pecha-kucha" data-slug="pecha-kucha" data-x="3205.5" data-y="2282.68" data-w="1221.05" data-h="1221.05" data-rot="0" style="left:3205.5px;top:2282.68px;width:1221.05px;height:1221.05px;" aria-label="Pecha Kucha"><img src="images/pecha-kucha.webp" alt="Pecha Kucha" width="1254" height="1254" draggable="false"></a>
+    <a class="patch" href="projects/e2-draw.html" id="e2-draw" data-slug="e2-draw" data-x="1001.31" data-y="3503.72" data-w="1671.39" data-h="1548.25" data-rot="0" style="left:1001.31px;top:3503.72px;width:1671.39px;height:1548.25px;" aria-label="E2: Draw"><img src="images/e2-draw.webp" alt="E2: Draw" width="1303" height="1207" draggable="false"></a>
+    <a class="patch" href="projects/e1-face.html" id="e1-face" data-slug="e1-face" data-x="0" data-y="3055.94" data-w="1381.36" data-h="1239.47" data-rot="-15" style="left:0px;top:3055.94px;width:1381.36px;height:1239.47px;transform:rotate(-15.0deg);" aria-label="E1: Face"><img src="images/e1-face.webp" alt="E1: Face" width="1324" height="1188" draggable="false"></a>
+    <a class="patch" href="projects/e3-non-interactive.html" id="e3-non-interactive" data-slug="e3-non-interactive" data-x="2840.65" data-y="3707.81" data-w="1659.35" data-h="1659.35" data-rot="0" style="left:2840.65px;top:3707.81px;width:1659.35px;height:1659.35px;" aria-label="E3: Non-Interactive Pattern"><img src="images/e3-non-interactive.webp" alt="E3: Non-Interactive Pattern" width="1254" height="1254" draggable="false"></a>
+    <a class="patch" href="projects/e3-interactive.html" id="e3-interactive" data-slug="e3-interactive" data-x="2298.35" data-y="3175.17" data-w="1275.75" data-h="1275.75" data-rot="0" style="left:2298.35px;top:3175.17px;width:1275.75px;height:1275.75px;" aria-label="E3: Interactive Pattern"><img src="images/e3-interactive.webp" alt="E3: Interactive Pattern" width="1254" height="1254" draggable="false"></a>
+    <a class="patch" href="projects/e5-creative-tool.html" id="e5-creative-tool" data-slug="e5-creative-tool" data-x="1585.86" data-y="4730.11" data-w="1691.98" data-h="1691.98" data-rot="-4.31887" style="left:1585.86px;top:4730.11px;width:1691.98px;height:1691.98px;transform:rotate(-4.31887deg);" aria-label="E5: Creative Tool"><img src="images/e5-creative-tool.webp" alt="E5: Creative Tool" width="1254" height="1254" draggable="false"></a>
+    <a class="patch" href="projects/e4-music-video.html" id="e4-music-video" data-slug="e4-music-video" data-x="68.5781" data-y="4782.57" data-w="1361" data-h="1361" data-rot="-7.59502" style="left:68.5781px;top:4782.57px;width:1361px;height:1361px;transform:rotate(-7.59502deg);" aria-label="E4: Music Video"><img src="images/e4-music-video.webp" alt="E4: Music Video" width="1254" height="1254" draggable="false"></a>
+    <a class="patch" href="projects/vibe-code-1.html" id="vibe-code-1" data-slug="vibe-code-1" data-x="3273.04" data-y="5212.18" data-w="1160.35" data-h="1619.25" data-rot="6.22382" style="left:3273.04px;top:5212.18px;width:1160.35px;height:1619.25px;transform:rotate(6.22382deg);" aria-label="Vibe Code 1: Currents of Sound"><img src="images/vibe-code-1.webp" alt="Vibe Code 1: Currents of Sound" width="1062" height="1482" draggable="false"></a>
+    <a class="patch" href="projects/vibe-code-5.html" id="vibe-code-5" data-slug="vibe-code-5" data-x="833.049" data-y="7852.82" data-w="1771.5" data-h="1771.5" data-rot="-18.2825" style="left:833.049px;top:7852.82px;width:1771.5px;height:1771.5px;transform:rotate(-18.2825deg);" aria-label="Vibe Code 5: The Remaining Signs of Future Centuries"><img src="images/vibe-code-5.webp" alt="Vibe Code 5: The Remaining Signs of Future Centuries" width="1254" height="1254" draggable="false"></a>
+    <a class="patch" href="projects/vibe-code-2.html" id="vibe-code-2" data-slug="vibe-code-2" data-x="734.586" data-y="5884.57" data-w="1605.42" data-h="1122.72" data-rot="9.20336" style="left:734.586px;top:5884.57px;width:1605.42px;height:1122.72px;transform:rotate(9.20336deg);" aria-label="Vibe Code 2: Objects Software"><img src="images/vibe-code-2.webp" alt="Vibe Code 2: Objects Software" width="1500" height="1049" draggable="false"></a>
+    <a class="patch" href="projects/vibe-code-4.html" id="vibe-code-4" data-slug="vibe-code-4" data-x="2124.26" data-y="6802.49" data-w="1817.54" data-h="1155.46" data-rot="0" style="left:2124.26px;top:6802.49px;width:1817.54px;height:1155.46px;" aria-label="Vibe Code 4: Someone"><img src="images/vibe-code-4.webp" alt="Vibe Code 4: Someone" width="1573" height="1000" draggable="false"></a>
+    <a class="patch" href="projects/vibe-code-3.html" id="vibe-code-3" data-slug="vibe-code-3" data-x="-18.3203" data-y="6988.51" data-w="1547.92" data-h="1547.92" data-rot="-6.3213" style="left:-18.3203px;top:6988.51px;width:1547.92px;height:1547.92px;transform:rotate(-6.3213deg);" aria-label="Vibe Code 3: The Internet is Awake"><img src="images/vibe-code-3.webp" alt="Vibe Code 3: The Internet is Awake" width="1254" height="1254" draggable="false"></a>
+    <a class="patch" href="projects/vibe-code-7.html" id="vibe-code-7" data-slug="vibe-code-7" data-x="1547.16" data-y="9394.99" data-w="1792.48" data-h="1039.35" data-rot="1.48689" style="left:1547.16px;top:9394.99px;width:1792.48px;height:1039.35px;transform:rotate(1.48689deg);" aria-label="Vibe Code 7: Alt Text as Poetry"><img src="images/vibe-code-7.webp" alt="Vibe Code 7: Alt Text as Poetry" width="1647" height="955" draggable="false"></a>
+    <a class="patch" href="projects/vibe-code-6.html" id="vibe-code-6" data-slug="vibe-code-6" data-x="2575.69" data-y="8220.33" data-w="1609.13" data-h="1456.52" data-rot="-9.38411" style="left:2575.69px;top:8220.33px;width:1609.13px;height:1456.52px;transform:rotate(-9.38411deg);" aria-label="Vibe Code 6: The Lost Color Archive"><img src="images/vibe-code-6.webp" alt="Vibe Code 6: The Lost Color Archive" width="1318" height="1193" draggable="false"></a>
+    <a class="patch" href="projects/vibe-code-8.html" id="vibe-code-8" data-slug="vibe-code-8" data-x="391.258" data-y="8317.1" data-w="1660.19" data-h="1660.19" data-rot="13.6902" style="left:391.258px;top:8317.1px;width:1660.19px;height:1660.19px;transform:rotate(13.6902deg);" aria-label="Vibe Code 8: Still in Orbit"><img src="images/vibe-code-8.webp" alt="Vibe Code 8: Still in Orbit" width="1254" height="1254" draggable="false"></a>
+  </div>
+</main>
 
-      <section id="projects">
-        <div class="band alt"><h2 class="title">Projects</h2></div>
-        <div class="wrap cols">
-          <article class="sheet">
-            <h3>Project 1: Interactive Audio &amp; Visual with p5.js</h3>
-            <p>A 3D model of a bedroom, built in p5.js.</p>
-            <a class="btn" href="https://editor.p5js.org/annogauley/sketches/6syUBcXs6">3D Model Bedroom</a>
-          </article>
+<!-- AI reflection, very bottom of the page -->
+<section id="ai-reflection" class="reflection" aria-labelledby="ai-reflection-title">
+  <div class="reflection-card">
+    <h2 id="ai-reflection-title">AI Reflection</h2>
+    <p>Coming into the semester I was very anti-AI as a creative. I didn’t incorporate the use of AI throughout any step of my workflow, from ideation to execution. However due to this class and some project work I did in clubs, my perspective on AI has slowly begun to change. Rather than seeing AI as something that would remove my creative freedom or touch, I now understand it as a tool that allows me to put even more care and effort into the elements of design that I enjoy. For example, if I had fully hand-coded every single project for this class I can assure you they would not have turned out the way they did and I would be much more stressed on top of that. Yet, just because I now utilize AI as a tool in certain workflows of mine, doesn’t mean I think any amount or type of AI usage is acceptable as a creative. AI is not something that should be used to take over your creative processes, generating the project end-to-end. Frankly, when it is used in that way it’s very recognizable and it causes your project or designs to turn out looking cheap and low effort which is never the impression you want to leave on the audience. So, although my perspective has changed quite a bit regarding the use of AI as a creative tool, in the end I believe what makes art, design, or whatever you are creating special is the unique human experience and effort put behind it.</p>
+  </div>
+</section>
 
-          <article class="sheet">
-            <h3>Project 2: HyperNarrative</h3>
-            <p>The concept document and the finished piece.</p>
-            <a class="btn" href="https://docs.google.com/document/d/18tBUMGxspr9bptOqUfZqywjwZB9Zz2FTmwjTkBuIynE/edit?tab=t.0">Concepts</a>
-            <a class="btn" href="https://annogauley.github.io/iml300/Midterm_Project_2/">BWCA</a>
-          </article>
-
-          <article class="sheet">
-            <h3>Project 3: Networked Justice</h3>
-            <p>The concept document is ready. The project itself is still on its way.</p>
-            <a class="btn" href="https://docs.google.com/document/d/1aWJKUprWXETAlcwSypLMJaOpwn9Cak3W8bqq6eaNAEI/edit?tab=t.0">Concepts</a>
-            <span class="btn off" aria-disabled="true">Project coming soon</span>
-          </article>
-        </div>
-      </section>
-
-      <section id="exercises">
-        <div class="band"><h2 class="title">Exercises</h2></div>
-        <div class="wrap grid">
-          <article class="sheet">
-            <h3><a href="https://editor.p5js.org/annogauley/sketches/zPiDsS_Tt">Exercise 1: Draw</a></h3>
-            <div class="frame" data-src="https://editor.p5js.org/annogauley/full/zPiDsS_Tt" data-title="Exercise 1: Draw"></div>
-          </article>
-          <article class="sheet">
-            <h3><a href="https://editor.p5js.org/annogauley/sketches/nLUPoXWhF">Exercise 2: Non-Interactive Pattern</a></h3>
-            <div class="frame" data-src="https://editor.p5js.org/annogauley/full/nLUPoXWhF" data-title="Exercise 2: Non-Interactive Pattern"></div>
-          </article>
-          <article class="sheet">
-            <h3><a href="https://editor.p5js.org/annogauley/sketches/bOAeAfjDV">Exercise 2: Interactive Pattern</a></h3>
-            <div class="frame" data-src="https://editor.p5js.org/annogauley/full/bOAeAfjDV" data-title="Exercise 2: Interactive Pattern"></div>
-          </article>
-          <article class="sheet">
-            <h3><a href="https://editor.p5js.org/annogauley/sketches/Q5d-uEkpO">Exercise 4: Music Video</a></h3>
-            <div class="frame" data-src="https://editor.p5js.org/annogauley/full/Q5d-uEkpO" data-title="Exercise 4: Music Video"></div>
-          </article>
-          <article class="sheet">
-            <h3><a href="https://editor.p5js.org/annogauley/sketches/1IHSskyoT">Exercise 5: Creative Tool</a></h3>
-            <div class="frame" data-src="https://editor.p5js.org/annogauley/full/1IHSskyoT" data-title="Exercise 5: Creative Tool"></div>
-          </article>
-        </div>
-      </section>
-
-      <section id="vibe">
-        <div class="band alt"><h2 class="title">Vibe code</h2></div>
-        <div class="wrap grid">
-          <article class="sheet">
-            <h3><a href="https://psychedelic-soundscape-generator.lovable.app/">Currents of Sound: A Tame Impala Mood Experience</a></h3>
-            <div class="frame" data-src="https://psychedelic-soundscape-generator.lovable.app/" data-title="Currents of Sound"></div>
-          </article>
-          <article class="sheet">
-            <h3><a href="https://objects-software-4.v0.build/#collection">Vibe code 2</a></h3>
-            <div class="frame" data-src="https://objects-software-4.v0.build/#collection" data-title="Vibe code 2"></div>
-          </article>
-          <article class="sheet">
-            <h3><a href="https://the-internet-right-now-dashboard.v0.build/">Vibe code 3</a></h3>
-            <div class="frame" data-src="https://the-internet-right-now-dashboard.v0.build/" data-title="Vibe code 3"></div>
-          </article>
-          <article class="sheet">
-            <h3><a href="https://get-a-climber-website-design.v0.build/">Vibe code 4</a></h3>
-            <div class="frame" data-src="https://get-a-climber-website-design.v0.build/" data-title="Vibe code 4"></div>
-          </article>
-          <article class="sheet">
-            <h3><a href="https://id-preview--63b2fcfc-b357-4c8c-91e1-859deaffeb55.lovable.app/?__lovable_receipt=mat_51bbrtcy269649qh9fgekrg7bh">Vibe code 5</a></h3>
-            <div class="frame" data-src="https://id-preview--63b2fcfc-b357-4c8c-91e1-859deaffeb55.lovable.app/?__lovable_receipt=mat_51bbrtcy269649qh9fgekrg7bh" data-title="Vibe code 5"></div>
-          </article>
-          <article class="sheet">
-            <h3><a href="https://alt-text-as-poetry-workshop-jt5iojkv.v0.build/">Vibe code 6</a></h3>
-            <div class="frame" data-src="https://alt-text-as-poetry-workshop-jt5iojkv.v0.build/" data-title="Vibe code 6"></div>
-          </article>
-          <article class="sheet">
-            <h3><a href="https://id-preview--31565677-1aa1-4f37-b641-1316b9e6b948.lovable.app/?__lovable_receipt=mat_140t3xw2nd9xk894xe8rathfjm">Vibe code 7</a></h3>
-            <div class="frame" data-src="https://id-preview--31565677-1aa1-4f37-b641-1316b9e6b948.lovable.app/?__lovable_receipt=mat_140t3xw2nd9xk894xe8rathfjm" data-title="Vibe code 7"></div>
-          </article>
-        </div>
-      </section>
-
-      <section id="thoughts">
-        <div class="band"><h2 class="title">Thoughts</h2></div>
-        <div class="wrap" id="thought-list"></div>
-      </section>
-    </main>
-
-    <footer>
-      <a class="btn" href="#top">Back to the trailhead</a>
-      <p class="title small">Fall, 2026.</p>
-    </footer>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="script.js"></script>
-  </body>
+<script src="jquery.min.js"></script>
+<script src="hitmasks.js"></script>
+<script src="script.js"></script>
+</body>
 </html>
